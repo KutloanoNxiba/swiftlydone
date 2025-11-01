@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiftly Done Websites</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --blue: #2563EB;
+      --purple: #7C3AED;
+      --gray: #F9FAFB;
+      --dark: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--gray);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+
+    .btn {
+      background: white;
+      color: var(--blue);
+      padding: 12px 25px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: var(--purple);
+      color: white;
+    }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      color: var(--blue);
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    section h2::after {
+      content: "";
+      width: 60px;
+      height: 3px;
+      background: var(--purple);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -10px;
+      border-radius: 2px;
+    }
+
+    .about p {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .service-card h3 {
+      color: var(--purple);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+    }
+
+    .service-card .price {
+      font-weight: 600;
+      color: var(--blue);
+      margin-top: 10px;
+    }
+
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .portfolio-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: scale(1.03);
+    }
+
+    .portfolio-card img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .contact-info {
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    form {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    form button {
+      width: 100%;
+      background: var(--blue);
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    form button:hover {
+      background: var(--purple);
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 25px 10px;
+    }
+
+    .social-icons a {
+      color: white;
+      margin: 0 10px;
+      font-size: 1.2rem;
+      transition: color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: var(--purple);
+    }
+
+    /* Floating Quote Button */
+    #quoteBtn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--purple);
+      color: white;
+      border: none;
+      padding: 15px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    #quoteBtn:hover {
+      background: var(--blue);
+    }
+
+    /* Quote Popup */
+    #quotePopup {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    #quotePopup .popup-content {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    #quotePopup .popup-content h3 {
+      margin-bottom: 15px;
+      color: var(--blue);
+    }
+
+    #quotePopup input, #quotePopup textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    #quotePopup button {
+      width: 100%;
+      background: var(--purple);
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #quotePopup button:hover {
+      background: var(--blue);
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2rem; }
+      section h2 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Swiftly Done Websites</h1>
+    <p>Fast, Affordable, and Professionally Built Websites — Done Right.</p>
+    <a href="mailto:therealreelcontent@gmail.com" class="btn">Hire Us</a>
+  </header>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <h2>About</h2>
+    <p>
+      I build professional websites for small businesses, personal brands, and online stores.
+      Every site is fast-loading, fully responsive, and easy to update.
+      I also provide domain setup and SEO-friendly structure to help your business grow online.
+    </p>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>Services</h2>
+    <div class="services">
+      <div class="service-card">
+        <h3>Basic Website</h3>
+        <p>1–3 pages (Home, About, Contact) with a clean design and contact form.</p>
+        <p class="price">R1,200</p>
+      </div>
+      <div class="service-card">
+        <h3>Business Website</h3>
+        <p>4–6 pages, responsive layout, image gallery, and integrated Google Maps or booking form.</p>
+        <p class="price">R2,000</p>
+      </div>
+      <div class="service-card">
+        <h3>E-Commerce Website</h3>
+        <p>Full online store setup, product pages, checkout integration, and payment gateway connection.</p>
+        <p class="price">R3,500</p>
+      </div>
+      <div class="service-card">
+        <h3>Website Management</h3>
+        <p>Ongoing updates, maintenance, and content uploads.</p>
+        <p class="price">R600/month</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <div class="portfolio">
+      <div class="portfolio-card">
+        <img src="https://via.placeholder.com/400x250?text=Plumbing+Company+Site" alt="Plumbing Company Site">
+        <h3>Plumbing Company Site</h3>
+      </div>
+      <div class="portfolio-card">
+        <img src="https://via.placeholder.com/400x250?text=Fashion+Brand+Store" alt="Fashion Brand Store">
+        <h3>Fashion Brand Store</h3>
+      </div>
+      <div class="portfolio-card">
+        <img src="https://via.placeholder.com/400x250?text=Personal+Portfolio" alt="Personal Portfolio">
+        <h3>Personal Portfolio</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-info">
+      <p><strong>Email:</strong> therealreelcontent@gmail.com</p>
+      <p><strong>WhatsApp:</strong> 071 125 3408</p>
+      <p><strong>Location:</strong> Pretoria, South Africa</p>
+    </div>
+    <form onsubmit="event.preventDefault(); alert('Message sent successfully!'); this.reset();">
+      <input type="text" placeholder="Name" required />
+      <input type="email" placeholder="Email" required />
+      <textarea rows="4" placeholder="Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Copyright © 2025 Swiftly Done Websites</p>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </footer>
+
+  <!-- Floating Quote Button -->
+  <button id="quoteBtn">Request a Quote</button>
+
+  <!-- Quote Popup -->
+  <div id="quotePopup">
+    <div class="popup-content">
+      <h3>Request a Quote</h3>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="3" placeholder="Project Details" required></textarea>
+      <button onclick="closePopup()">Submit</button>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const quoteBtn = document.getElementById('quoteBtn');
+    const quotePopup = document.getElementById('quotePopup');
+
+    quoteBtn.addEventListener('click', () => {
+      quotePopup.style.display = 'flex';
+    });
+
+    function closePopup() {
+      quotePopup.style.display = 'none';
+      alert('Your quote request has been submitted! ✅');
+    }
+
+    quotePopup.addEventListener('click', (e) => {
+      if (e.target === quotePopup) closePopup();
+    });
+  </script>
+</body>
+</html>
